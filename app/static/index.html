@@ -1,5 +1,136 @@
 <!DOCTYPE html>
-<html lang="en">
-<head><title>yt-dlp Web</title></head>
-<body><h1>yt-dlp Web</h1><p>Loading...</p></body>
+<html class="dark" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>yt-dlp Web</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<script>
+tailwind.config = {
+  darkMode: "class",
+  theme: {
+    extend: {
+      colors: {
+        "on-secondary-fixed-variant": "#005047",
+        "on-tertiary": "#21323e",
+        "error-container": "#93000a",
+        "on-error": "#690005",
+        "background": "#121212",
+        "secondary-fixed": "#62fae3",
+        "primary-fixed": "#CCFF00",
+        "primary-fixed-dim": "#abd600",
+        "on-surface": "#e5e2e1",
+        "surface": "#1E1E1E",
+        "on-secondary-container": "#004d44",
+        "surface-container-low": "#1c1b1b",
+        "tertiary-container": "#d2e5f5",
+        "secondary": "#44e2cd",
+        "on-secondary-fixed": "#00201c",
+        "error": "#ffb4ab",
+        "outline": "#8e9379",
+        "on-surface-variant": "#c4c9ac",
+        "outline-variant": "#2A2A2A",
+        "surface-bright": "#393939",
+        "surface-variant": "#353534",
+        "surface-container-lowest": "#0e0e0e",
+        "surface-container-high": "#2a2a2a",
+        "on-background": "#e5e2e1",
+        "surface-container-highest": "#353534",
+        "on-primary-fixed": "#121212",
+        "on-secondary": "#003731",
+        "on-primary": "#283500",
+        "surface-container": "#201f1f",
+        "secondary-container": "#03c6b2",
+        "primary": "#ffffff"
+      },
+      borderRadius: {
+        DEFAULT: "0.25rem",
+        lg: "0.5rem",
+        xl: "0.75rem",
+        full: "9999px"
+      },
+      spacing: {
+        "container-padding": "20px",
+        "gutter": "16px"
+      }
+    }
+  }
+}
+</script>
+<style>
+  body { background-color: #121212; color: #e5e2e1; -webkit-font-smoothing: antialiased; }
+  .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+  .primary-glow { box-shadow: 0 0 20px rgba(204, 255, 0, 0.2); }
+  input:focus { outline: none; border-color: #CCFF00 !important; box-shadow: inset 0 0 8px rgba(204, 255, 0, 0.1); }
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: #1E1E1E; }
+  ::-webkit-scrollbar-thumb { background: #2A2A2A; border-radius: 3px; }
+  .nav-active { color: #CCFF00; }
+  .nav-active .material-symbols-outlined { font-variation-settings: 'FILL' 1; }
+</style>
+</head>
+<body class="flex flex-col min-h-screen">
+
+<!-- Login Screen -->
+<div id="login-screen" class="fixed inset-0 z-50 bg-background flex flex-col items-center justify-center px-container-padding">
+  <div class="w-full max-w-sm">
+    <div class="flex items-center justify-center gap-2 mb-8">
+      <span class="material-symbols-outlined text-primary-fixed text-3xl" style="font-variation-settings: 'FILL' 1;">bolt</span>
+      <h1 class="text-2xl font-black tracking-tighter text-primary-fixed">yt-dlp Web</h1>
+    </div>
+    <div class="bg-surface border border-outline-variant rounded-xl p-6">
+      <h2 class="text-lg font-semibold text-on-surface mb-1">Welcome</h2>
+      <p class="text-sm text-on-surface-variant mb-6">Sign in to continue</p>
+      <div class="flex flex-col gap-4">
+        <input id="login-username" class="w-full h-12 bg-surface-container-high border border-outline-variant rounded-lg px-4 text-sm text-on-surface placeholder-[#666666]" placeholder="Username" type="text"/>
+        <input id="login-password" class="w-full h-12 bg-surface-container-high border border-outline-variant rounded-lg px-4 text-sm text-on-surface placeholder-[#666666]" placeholder="Password" type="password"/>
+        <button id="login-btn" class="w-full h-12 bg-primary-fixed text-on-primary-fixed font-semibold rounded-lg hover:brightness-110 transition-all flex items-center justify-center gap-2">
+          <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">login</span>
+          Sign In
+        </button>
+        <p id="login-error" class="text-error text-xs text-center hidden"></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Main App -->
+<div id="app" class="hidden flex flex-col min-h-screen">
+
+  <!-- Header -->
+  <header class="w-full top-0 sticky z-40 bg-background">
+    <div class="flex items-center justify-center h-16 px-container-padding max-w-[640px] mx-auto">
+      <div class="flex items-center gap-2">
+        <span class="material-symbols-outlined text-primary-fixed" style="font-variation-settings: 'FILL' 1;">bolt</span>
+        <h1 class="text-xl font-black tracking-tighter text-primary-fixed">yt-dlp Web</h1>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main id="main-content" class="flex-grow w-full max-w-[640px] mx-auto px-container-padding pb-32">
+    <div class="flex items-center justify-center h-64">
+      <div class="animate-pulse text-on-surface-variant">Loading...</div>
+    </div>
+  </main>
+
+  <!-- Bottom Nav -->
+  <nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 py-3 bg-surface-container-lowest border-t border-outline-variant">
+    <a class="nav-item flex flex-col items-center justify-center p-2 h-12 w-12 text-on-surface-variant hover:text-primary-fixed transition-colors active:scale-95 duration-100" data-view="home" href="#">
+      <span class="material-symbols-outlined">home</span>
+    </a>
+    <a class="nav-item flex flex-col items-center justify-center p-2 h-12 w-12 text-on-surface-variant hover:text-primary-fixed transition-colors active:scale-95 duration-100" data-view="history" href="#">
+      <span class="material-symbols-outlined">history</span>
+    </a>
+    <a class="nav-item flex flex-col items-center justify-center p-2 h-12 w-12 text-on-surface-variant hover:text-primary-fixed transition-colors active:scale-95 duration-100" data-view="settings" href="#">
+      <span class="material-symbols-outlined">settings</span>
+    </a>
+  </nav>
+
+</div>
+
+<script src="/js/api.js"></script>
+<script src="/js/app.js"></script>
+</body>
 </html>
