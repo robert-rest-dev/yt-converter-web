@@ -1,5 +1,6 @@
 const APP = {
   currentView: "home",
+  views: {},
 
   async init() {
     API.init();
@@ -33,13 +34,28 @@ const APP = {
     el.classList.remove("hidden");
   },
 
-  navigate(view) {
+  registerView(name, view) {
+    this.views[name] = view;
+  },
+
+  async navigate(view) {
     this.currentView = view;
     document.querySelectorAll(".nav-item").forEach((el) => {
       el.classList.toggle("nav-active", el.dataset.view === view);
     });
     const main = document.getElementById("main-content");
-    main.innerHTML = `<div class="flex items-center justify-center h-64"><div class="animate-pulse text-on-surface-variant">Loading ${view}...</div></div>`;
+    main.innerHTML = `<div class="flex items-center justify-center h-64"><div class="animate-pulse text-on-surface-variant">Loading...</div></div>`;
+
+    if (this.views[view]) {
+      try {
+        await this.views[view].render(main);
+      } catch (e) {
+        main.innerHTML = `
+          <div class="flex items-center justify-center h-64">
+            <div class="text-error text-sm">Error: ${e.message}</div>
+          </div>`;
+      }
+    }
   },
 };
 
@@ -71,4 +87,7 @@ document.addEventListener("DOMContentLoaded", () => {
   document.getElementById("login-password").addEventListener("keydown", (e) => {
     if (e.key === "Enter") document.getElementById("login-btn").click();
   });
+
+  // Register views
+  APP.registerView("home", HomeView);
 });
