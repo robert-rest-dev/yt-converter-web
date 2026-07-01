@@ -5,6 +5,8 @@ from fastapi import FastAPI
 from fastapi.staticfiles import StaticFiles
 
 from app.api.auth import router as auth_router
+from app.api.downloads import router as downloads_router
+from app.api.formats import router as formats_router
 from app.core.config import settings
 from app.core.database import db
 from app.services.download_manager import download_manager
@@ -35,6 +37,8 @@ async def db_check():
 
 
 app.include_router(auth_router)
+app.include_router(formats_router)
+app.include_router(downloads_router)
 
 if os.path.isdir(STATIC_DIR):
     app.mount("/", StaticFiles(directory=STATIC_DIR, html=True), name="static")
