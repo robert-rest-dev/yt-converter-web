@@ -1,0 +1,83 @@
+name: yt-dlp-web
+
+services:
+  yt-dlp-web:
+    build: .
+    container_name: yt-dlp-web
+    environment:
+      - PUID=${PUID:-1000}
+      - PGID=${PGID:-1000}
+      - TZ=${TZ:-UTC}
+      - AUTH_USERNAME=${AUTH_USERNAME:-admin}
+      - AUTH_PASSWORD=${AUTH_PASSWORD:-admin}
+      - SECRET_KEY=${SECRET_KEY:-changeme-in-production}
+      - MAX_CONCURRENT_DOWNLOADS=3
+    volumes:
+      - /DATA/AppData/yt-dlp-web/downloads:/downloads
+      - /DATA/AppData/yt-dlp-web/config:/config
+    ports:
+      - target: 8090
+        published: "8090"
+        protocol: tcp
+    restart: unless-stopped
+    network_mode: bridge
+
+    x-casaos:
+      main: yt-dlp-web
+      index: /
+      port_map: "8090"
+      scheme: http
+      title:
+        en_US: yt-dlp Web
+        es_ES: yt-dlp Web
+      icon: https://cdn.jsdelivr.net/gh/tuusuario/yt-dlp-web@main/casaos/icon.svg
+      category: Media
+      developer: yt-dlp
+      version: "1.0.0"
+      tagline:
+        en_US: Download videos and audio from any site
+        es_ES: Descarga videos y audio de cualquier sitio
+      description:
+        en_US: |
+          A web interface for yt-dlp. Download videos, audio, and playlists
+          from YouTube and hundreds of other sites. Supports format selection,
+          trimming, subtitles, and more.
+        es_ES: |
+          Interfaz web para yt-dlp. Descarga videos, audio y listas de
+          reproducción desde YouTube y cientos de sitios más. Soporta selección
+          de formato, recorte, subtítulos y más.
+      tips:
+        before_install:
+          en_US: Make sure ports 8090 is available.
+          es_ES: Asegúrate de que el puerto 8090 esté disponible.
+      ports:
+        - container: "8090"
+          description:
+            en_US: Web UI port
+            es_ES: Puerto de la interfaz web
+      volumes:
+        - container: /downloads
+          description:
+            en_US: Downloaded files directory
+            es_ES: Directorio de archivos descargados
+        - container: /config
+          description:
+            en_US: Configuration and database directory
+            es_ES: Directorio de configuración y base de datos
+      envs:
+        - container: AUTH_USERNAME
+          description:
+            en_US: Username for web UI login
+            es_ES: Usuario para iniciar sesión
+        - container: AUTH_PASSWORD
+          description:
+            en_US: Password for web UI login
+            es_ES: Contraseña para iniciar sesión
+        - container: SECRET_KEY
+          description:
+            en_US: Secret key for JWT encryption
+            es_ES: Clave secreta para encriptación JWT
+        - container: MAX_CONCURRENT_DOWNLOADS
+          description:
+            en_US: Maximum number of concurrent downloads
+            es_ES: Número máximo de descargas simultáneas
