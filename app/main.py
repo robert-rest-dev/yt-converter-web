@@ -4,6 +4,7 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from fastapi.staticfiles import StaticFiles
 
+from app.api.auth import router as auth_router
 from app.core.config import settings
 from app.core.database import db
 
@@ -30,6 +31,8 @@ async def db_check():
     count = len(await db.list_downloads())
     return {"downloads_count": count, "db_path": settings.db_path}
 
+
+app.include_router(auth_router)
 
 if os.path.isdir(STATIC_DIR):
     app.mount("/", StaticFiles(directory=STATIC_DIR, html=True), name="static")
