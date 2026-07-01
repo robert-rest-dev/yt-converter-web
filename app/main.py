@@ -7,6 +7,7 @@ from fastapi.staticfiles import StaticFiles
 from app.api.auth import router as auth_router
 from app.core.config import settings
 from app.core.database import db
+from app.services.download_manager import download_manager
 
 STATIC_DIR = os.path.join(os.path.dirname(__file__), "static")
 
@@ -14,6 +15,7 @@ STATIC_DIR = os.path.join(os.path.dirname(__file__), "static")
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     await db.connect()
+    download_manager.start_worker()
     yield
     await db.disconnect()
 
