@@ -104,6 +104,10 @@ const API = {
     return this.request("DELETE", `/api/files?path=${encodeURIComponent(path)}`);
   },
 
+  deleteAllFiles() {
+    return this.request("DELETE", "/api/files/all");
+  },
+
   getSettings() {
     return this.request("GET", "/api/settings");
   },

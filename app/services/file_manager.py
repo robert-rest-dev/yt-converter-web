@@ -61,6 +61,13 @@ def delete_file(path: str) -> bool:
     return True
 
 
+def delete_all_files() -> bool:
+    base = os.path.normpath(settings.downloads_dir)
+    for name in os.listdir(base):
+        delete_file(name)
+    return True
+
+
 def get_file_path(path: str) -> str:
     base = os.path.normpath(settings.downloads_dir)
     full_path = os.path.normpath(os.path.join(base, path))

@@ -8,7 +8,12 @@ const FilesView = {
         <p class="text-base text-on-surface-variant">Downloaded media files</p>
       </section>
 
-      <div id="files-breadcrumb" class="flex items-center gap-1 text-sm text-on-surface-variant mb-4"></div>
+      <div id="files-breadcrumb" class="flex items-center justify-between gap-1 text-sm text-on-surface-variant mb-4">
+        <div class="flex items-center gap-1"></div>
+        <button id="delete-all-btn" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-error hover:bg-error/10 transition-colors hidden" title="Delete all files">
+          <span class="material-symbols-outlined text-sm mr-1">delete_sweep</span> Delete All
+        </button>
+      </div>
 
       <div id="files-list" class="flex flex-col gap-1">
         <div class="flex items-center justify-center h-32">
@@ -29,6 +34,16 @@ const FilesView = {
       const items = await API.getFiles(path);
       this.renderBreadcrumb(path);
       this.renderItems(items);
+      
+      // Show/hide delete all button based on whether there are files
+      const deleteAllBtn = document.getElementById("delete-all-btn");
+      if (deleteAllBtn) {
+        if (items.length > 0) {
+          deleteAllBtn.classList.remove("hidden");
+        } else {
+          deleteAllBtn.classList.add("hidden");
+        }
+      }
     } catch (e) {
       list.innerHTML = `<div class="text-error text-sm text-center py-8">${e.message}</div>`;
     }
@@ -112,6 +127,22 @@ const FilesView = {
         }
       });
     });
+
+    // Delete All handler
+    const deleteAllBtn = document.getElementById("delete-all-btn");
+    if (deleteAllBtn) {
+      deleteAllBtn.addEventListener("click", async () => {
+        if (!confirm("Are you sure you want to delete ALL files in this directory? This action cannot be undone.")) {
+          return;
+        }
+        try {
+          await API.deleteAllFiles();
+          await this.load(this.currentPath);
+        } catch (e) {
+          alert(e.message);
+        }
+      });
+    }
   },
 
   fileIcon(name) {
