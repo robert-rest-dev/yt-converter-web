@@ -81,9 +81,24 @@ const API = {
     return this.request("GET", `/api/files${q}`);
   },
 
-  getFileDownloadUrl(path) {
-    return `/api/files/download?path=${encodeURIComponent(path)}`;
+  async downloadFile(path) {
+    const url = `/api/files/download?path=${encodeURIComponent(path)}`;
+    const opts = {
+      headers: { "Authorization": `Bearer ${this.token}` },
+    };
+    const res = await fetch(url, opts);
+    if (!res.ok) throw new Error("Failed to download file");
+    const blob = await res.blob();
+    const blobUrl = window.URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = blobUrl;
+    a.download = path.split("/").pop() || "download";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    window.URL.revokeObjectURL(blobUrl);
   },
+
 
   deleteFile(path) {
     return this.request("DELETE", `/api/files?path=${encodeURIComponent(path)}`);

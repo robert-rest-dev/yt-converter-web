@@ -120,10 +120,13 @@ const HistoryView = {
     });
 
     document.querySelectorAll(".download-file-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
+      btn.addEventListener("click", async () => {
         const path = btn.dataset.path;
-        const url = API.getFileDownloadUrl(path);
-        window.open(url, "_blank");
+        try {
+          await API.downloadFile(path);
+        } catch (e) {
+          alert(e.message);
+        }
       });
     });
   },

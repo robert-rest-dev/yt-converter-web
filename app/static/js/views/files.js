@@ -87,9 +87,9 @@ const FilesView = {
         </div>
         ${!item.is_dir ? `
           <div class="flex items-center gap-1">
-            <a href="${API.getFileDownloadUrl(item.path)}" class="p-1.5 text-on-surface-variant hover:text-primary-fixed transition-colors" title="Download" download>
+            <button class="download-file-btn p-1.5 text-on-surface-variant hover:text-primary-fixed transition-colors" data-path="${item.path}" title="Download">
               <span class="material-symbols-outlined text-sm">download</span>
-            </a>
+            </button>
             <button class="delete-file-btn p-1.5 text-on-surface-variant hover:text-error transition-colors" data-path="${item.path}" title="Delete">
               <span class="material-symbols-outlined text-sm">delete</span>
             </button>
@@ -103,12 +103,10 @@ const FilesView = {
       btn.addEventListener("click", () => this.load(btn.dataset.path));
     });
 
-    document.querySelectorAll(".delete-file-btn").forEach((btn) => {
+    document.querySelectorAll(".download-file-btn").forEach((btn) => {
       btn.addEventListener("click", async () => {
-        if (!confirm("Delete this file permanently?")) return;
         try {
-          await API.deleteFile(btn.dataset.path);
-          btn.closest(".flex.items-center.gap-3")?.remove();
+          await API.downloadFile(btn.dataset.path);
         } catch (e) {
           alert(e.message);
         }

@@ -33,6 +33,7 @@ async def download_file(
     filename = os.path.basename(full_path)
     return FileResponse(
         full_path,
+        media_type="application/octet-stream",
         filename=filename,
         headers={"Content-Disposition": f'attachment; filename="{filename}"'},
     )
