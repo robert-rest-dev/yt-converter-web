@@ -90,4 +90,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // Register views
   APP.registerView("home", HomeView);
+  APP.registerView("history", HistoryView);
+  APP.registerView("settings", SettingsView);
+  APP.registerView("files", FilesView);
 });
