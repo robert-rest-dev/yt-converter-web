@@ -1,4 +1,5 @@
 import os
+import re
 
 from fastapi import APIRouter, Depends, HTTPException, Query
 from fastapi.responses import FileResponse
@@ -31,11 +32,13 @@ async def download_file(
         raise HTTPException(status_code=404, detail=str(e))
 
     filename = os.path.basename(full_path)
+    # Sanitize filename to be ASCII-safe to avoid UnicodeEncodeError in headers
+    safe_filename = re.sub(r'[^\x00-\x7F]+', '_', filename)
+    
     return FileResponse(
         full_path,
         media_type="application/octet-stream",
-        filename=filename,
-        headers={"Content-Disposition": f'attachment; filename="{filename}"'},
+        filename=safe_filename,
     )
 
 
